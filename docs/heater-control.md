@@ -133,13 +133,11 @@ A **12×12 TACT** gombok (breadboard prototípus) és a két **16 mm IP65 V16MH*
 - OLED a fedél mögött **plexi ablakkal**.
 - V16MH gombok **16 mm** furatban az oldalfalon.
 
-### Kapcsolási rajz (kép)
-
-A részletes PNG később kerül a repo-ba:
+### Kapcsolási rajz
 
 ![Kapcsolási rajz](schematics/vevor-esp32-bekotes.png)
 
-*(A `docs/schematics/vevor-esp32-bekotes.png` fájl még nincs feltöltve.)*
+Vektoros változat (nagyítható): [vevor-esp32-bekotes.svg](schematics/vevor-esp32-bekotes.svg)
 
 ### Példa ESPHome YAML
 
