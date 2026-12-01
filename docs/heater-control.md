@@ -264,7 +264,19 @@ A termosztát és OLED részletei a projekt igényei szerint bővíthetők; a l�
 
 ---
 
-## 3) HESTORE bevásárlólista
+## 3) Vezetékezés és szerelési anyagok
+
+- **12 V betáplálás** (akkumulátor / a fűtő tápja → doboz): kéteres, **2×0,75 mm²** sodrott, piros-fekete (TAS-C102-0.75, OFC réz). A forráshoz minél közelebb **1 A** olvadóbiztosíték, **vezetékes 5×20 mm-es** tartóban (SI-HA127555).
+- **5 V és GND a dobozon belül** (MP1584 → ESP32 VIN, adó, vevő; WAGO-ról elosztva): **0,5 mm²** sodrott H05V-K, piros és fekete.
+- **Jelvezetékek** (GPIO-k → OLED, RF modulok, gombok): **0,14 mm²** (AWG 26) LiYv sodrott szerelővezeték, több színben, szakaszonként **legfeljebb 10–15 cm**.
+- **DS18B20**: a szonda saját 2 m-es kábele kész. Ha hosszabbítani kell, **LIYY 3×0,25 mm²**, 10–20 m-ig nyugodtan.
+- **433 MHz antenna (VG433)**: közvetlenül a modulra forrasztandó, **ne hosszabbítsd** vezetékkel.
+- **Nem használt ESP32 tüskék**: a NodeMCU-ESP-32S két, 19 pin-es, 2,54 mm-es sora fölé egy-egy **ZL262-19SG** tüskesor-aljzat (anya) csúsztatható. Ez teljesen leszigeteli a szabad lábakat (műanyag ház + fémhüvely); a használt lábakhoz a Dupont-kábel az aljzatba dugható. Üres Dupont hüvelyház (1 pin vagy 1×19) a HESTORE-ban nem kapható; krimpelt érintkező ehhez a megoldáshoz nem kell.
+- **Próbapanelezés**: BB-102 (kb. 830 pont: 630+200) + 20 cm-es Dupont anya–anya és apa–apa szalagkábel, szétválasztva egyedi erekké.
+
+---
+
+## 4) HESTORE bevásárlólista
 
 Bruttó árak, **27% ÁFA**-val, **2026-12-01**-i ellenőrzés, szállítás nélkül.
 
@@ -282,14 +294,42 @@ Bruttó árak, **27% ÁFA**-val, **2026-12-01**-i ellenőrzés, szállítás né
 | 8c | CAPR-12x12-RD piros sapka (LE) | 1 | 98 Ft | 98 Ft | [hestore.hu](https://www.hestore.hu/prod_10042029.html) |
 | 9 | V16MH vandálbiztos fém gomb Ø16 IP65 | 2 | 796 Ft | 1 592 Ft | [hestore.hu](https://www.hestore.hu/prod_10052244.html) |
 | 10 | STILO STI1504 IP65 ABS doboz 200×155×80 | 1 | 2 601 Ft | 2 601 Ft | [hestore.hu](https://www.hestore.hu/prod_10046615.html) |
-| | **Végösszeg** | | | **13 735 Ft** | |
-| + | 4,7 kΩ 0,25 W ellenállás | 1 | 35 Ft | 35 Ft | [hestore.hu](https://www.hestore.hu/prod_10025939.html) |
-| | **Végösszeg ellenállással** | | | **13 770 Ft** | |
+| | **Részösszeg (elektronika)** | | | **13 735 Ft** | |
+| + | 4,7 kΩ 0,25 W szénréteg ellenállás | 1 | 35 Ft | 35 Ft | [hestore.hu](https://www.hestore.hu/prod_10025939.html) |
+| | **Részösszeg ellenállással** | | | **13 770 Ft** | |
+| 11 | BB-102 próbapanel 56×165 mm (630+200 pont) | 1 | 1 962 Ft | 1 962 Ft | [hestore.hu](https://www.hestore.hu/prod_10028527.html) |
+| 12a | RC-10-20/FF szalagkábel, 20 cm, 10p, anya–anya (2×10 = 20 szál) | 2 | 431 Ft | 862 Ft | [hestore.hu](https://www.hestore.hu/prod_10044966.html) |
+| 12b | RC-10-20/MM szalagkábel, 20 cm, 10p, apa–apa (2×10 = 20 szál) | 2 | 440 Ft | 880 Ft | [hestore.hu](https://www.hestore.hu/prod_10044967.html) |
+| 13 | TAS-C102-0.75 hangszóróvezeték 2×0,75 mm², piros-fekete, OFC (méterár) | 2 m | 406 Ft | 812 Ft | [hestore.hu](https://www.hestore.hu/prod_10031839.html) |
+| 14a | SI-HA127555 vezetékes biztosítéktartó, 5×20 mm | 1 | 280 Ft | 280 Ft | [hestore.hu](https://www.hestore.hu/prod_10023839.html) |
+| 14b | 5X20-F-1A olvadóbiztosíték, gyors, 5×20 mm, 1 A | 1 | 89 Ft | 89 Ft | [hestore.hu](https://www.hestore.hu/prod_10044350.html) |
+| 15a | H05VK05RT vezeték, H05V-K 1×0,5 mm², piros (méterár) | 1 m | 150 Ft | 150 Ft | [hestore.hu](https://www.hestore.hu/prod_10031889.html) |
+| 15b | H05VK05SW vezeték, H05V-K 1×0,5 mm², fekete (méterár) | 1 m | 145 Ft | 145 Ft | [hestore.hu](https://www.hestore.hu/prod_10031888.html) |
+| 16a | LIYV-1x0.14-BK-HELU szerelővezeték 0,14 mm², fekete (méterár) | 1 m | 139 Ft | 139 Ft | [hestore.hu](https://www.hestore.hu/prod_10044685.html) |
+| 16b | LIYV-1x0.14-RD-HELU szerelővezeték 0,14 mm², piros (méterár) | 1 m | 186 Ft | 186 Ft | [hestore.hu](https://www.hestore.hu/prod_10044692.html) |
+| 16c | LIYV-1x0.14-BL-HELU szerelővezeték 0,14 mm², kék (méterár) | 1 m | 190 Ft | 190 Ft | [hestore.hu](https://www.hestore.hu/prod_10044686.html) |
+| 16d | LIYV-1x0.14-YE-HELU szerelővezeték 0,14 mm², sárga (méterár) | 1 m | 144 Ft | 144 Ft | [hestore.hu](https://www.hestore.hu/prod_10044695.html) |
+| 17 | HST BK 2-4-6 zsugorcső készlet, fekete, 50 cm / 2, 4, 6 mm | 1 | 978 Ft | 978 Ft | [hestore.hu](https://www.hestore.hu/prod_10033276.html) |
+| 18a | IFCF-E0508 szigetelt érvéghüvely 0,5 mm², 8 mm | 10 | 12 Ft | 120 Ft | [hestore.hu](https://www.hestore.hu/prod_10048816.html) |
+| 18b | NITI 0,75x8 BL szigetelt érvéghüvely 0,75 mm², 8 mm, kék | 10 | 10 Ft | 100 Ft | [hestore.hu](https://www.hestore.hu/prod_10035683.html) |
+| 19a | 10 kΩ 5% szénréteg ellenállás 0,25 W (osztó, GPIO27) | 1 | 41 Ft | 41 Ft | [hestore.hu](https://www.hestore.hu/prod_10025878.html) |
+| 19b | 20 kΩ 5% szénréteg ellenállás 0,25 W (osztó, GPIO27) | 1 | 42 Ft | 42 Ft | [hestore.hu](https://www.hestore.hu/prod_10025905.html) |
+| 20a | PG7-BK tömszelence, PG7, IP67, fekete, anyacsavarral | 2 | 216 Ft | 432 Ft | [hestore.hu](https://www.hestore.hu/prod_10042103.html) |
+| 20b | PG9-BK tömszelence, PG9, IP67, fekete, anyacsavarral | 2 | 326 Ft | 652 Ft | [hestore.hu](https://www.hestore.hu/prod_10042105.html) |
+| 21 | ZL262-19SG tüskesor aljzat, 1×19 pin, 2,54 mm (nem használt lábak) | 2 | 208 Ft | 416 Ft | [hestore.hu](https://www.hestore.hu/prod_10052238.html) |
+| | **Végösszeg vezetékezéssel (22 nélkül)** | | | **22 390 Ft** | |
+| 22 | LIYY-3X0.25 vezérlőkábel 3×0,25 mm², Cu (DS18B20 toldás, opcionális) | 2 m | 353 Ft | 706 Ft | [hestore.hu](https://www.hestore.hu/prod_10044261.html) |
+| | **Végösszeg a 22-es toldókábellel** | | | **23 096 Ft** | |
 
 **Megjegyzések**
 
-- Nincs felsorolva, de kell: **WAGO** sorkapcsok, **1 A** inline biztosíték, **tömszelence** (PG7/PG9), vezeték.
+- Nincs felsorolva, de kell: **WAGO** sorkapcsok (ha még nincs otthon).
 - A **8a–8c** sor opcionális, ha a **V16MH** panelgombokat használod.
+- A **22-es LIYY** csak akkor kell, ha a szonda saját 2 m-es kábelét hosszabbítod.
+- A **PG7/PG9** tömszelencék **IP67**-esek (a doboz IP65). IP68-as PG9 a HESTORE-ban nem volt; PG7 IP68 alternatíva: [EG-7GY1](https://www.hestore.hu/prod_10031203.html) (szürke, 542 Ft/db).
+- Ha 40-40 szál Dupont kell 20 helyett: [RC-40-20/FF](https://www.hestore.hu/prod_10035719.html) (1 154 Ft) és [RC-40-20/MM](https://www.hestore.hu/prod_10035721.html) (1 220 Ft).
+- Próbapanelhez opcionális, változó hosszúságú merev jumper: [SJ-60](https://www.hestore.hu/prod_10028526.html) (1 255 Ft).
+- A KLS 0,75 hangszóróvezeték olcsóbb, de **rézbevonatú alumínium** (CCA), ezért nem került a listára. Az MTL 2×0,75 BK (H03VVH2-F) megfelelő tápkábel, de jelenleg 3 munkanapos, és az erek jellemzően barna-kékek, nem piros-feketék.
 
 ---
 
