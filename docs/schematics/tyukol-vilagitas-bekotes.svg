@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1550" viewBox="0 0 2000 1550">
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1210" viewBox="0 0 2000 1210">
   <defs>
     <style>
-      .title { font: bold 28px sans-serif; fill: #1c2833; }
-      .subtitle { font: 16px sans-serif; fill: #5d6d7e; }
-      .lbl { font: 15px sans-serif; fill: #1c2833; }
-      .lbl-sm { font: 13px sans-serif; fill: #34495e; }
-      .lbl-wire { font: 12px sans-serif; fill: #2c3e50; }
-      .danger { font: bold 14px sans-serif; fill: #c0392b; }
+      text, tspan { font-family: 'DejaVu Sans', 'Noto Sans', sans-serif; }
+      .title { font: bold 28px 'DejaVu Sans', sans-serif; fill: #1c2833; }
+      .subtitle { font: 16px 'DejaVu Sans', sans-serif; fill: #5d6d7e; }
+      .lbl { font: 15px 'DejaVu Sans', sans-serif; fill: #1c2833; }
+      .lbl-sm { font: 13px 'DejaVu Sans', sans-serif; fill: #34495e; }
+      .lbl-wire { font: 12px 'DejaVu Sans', sans-serif; fill: #2c3e50; }
+      .danger { font: bold 14px 'DejaVu Sans', sans-serif; fill: #c0392b; }
     </style>
     <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
       <path d="M0,0 L8,4 L0,8 Z" fill="#c0392b"/>
@@ -20,16 +21,15 @@
     </marker>
   </defs>
 
-  <!-- háttér -->
-  <rect width="2000" height="1550" fill="#ffffff"/>
+  <rect width="2000" height="1210" fill="#ffffff"/>
 
-  <text x="1000" y="55" text-anchor="middle" class="title">Tyúkól LED világítás — bekötési rajz (2 óla, WLED)</text>
-  <text x="1000" y="88" text-anchor="middle" class="subtitle">12 V analóg PWM · Mean Well LPV-60-12 · NodeMCU ESP-32S · 2× MTD15-400</text>
+  <text x="1000" y="55" text-anchor="middle" class="title">Tyúkól LED világítás - bekötési rajz (2 óla, WLED)</text>
+  <text x="1000" y="88" text-anchor="middle" class="subtitle">12 V analóg PWM | Mean Well LPV-60-12 | NodeMCU ESP-32S | 2x MTD15-400</text>
 
   <!-- 230 V veszély -->
   <rect x="40" y="120" width="220" height="200" rx="6" fill="#fdedec" stroke="#c0392b" stroke-width="2"/>
   <text x="150" y="155" text-anchor="middle" class="lbl" font-weight="bold">230 V AC</text>
-  <text x="150" y="180" text-anchor="middle" class="danger">⚠ VESZÉLYES FESZ.</text>
+  <text x="150" y="180" text-anchor="middle" class="danger">! VESZÉLYES FESZ.</text>
   <text x="150" y="205" text-anchor="middle" class="lbl-sm">Victron</text>
   <text x="150" y="225" text-anchor="middle" class="lbl-sm">MultiPlus-II</text>
   <text x="150" y="245" text-anchor="middle" class="lbl-sm">rendszer kimenet</text>
@@ -40,18 +40,39 @@
   <rect x="320" y="140" width="240" height="160" rx="6" fill="#fdebd0" stroke="#d35400" stroke-width="2"/>
   <text x="440" y="175" text-anchor="middle" class="lbl" font-weight="bold">Mean Well</text>
   <text x="440" y="200" text-anchor="middle" class="lbl">LPV-60-12</text>
-  <text x="440" y="225" text-anchor="middle" class="lbl-sm">12 V DC · 60 W · 5 A</text>
+  <text x="440" y="225" text-anchor="middle" class="lbl-sm">12 V DC | 60 W | 5 A</text>
   <text x="440" y="250" text-anchor="middle" class="lbl-sm">IP67</text>
-  <text x="360" y="280" class="lbl-sm">L/N ← 230 V</text>
-  <text x="360" y="300" class="lbl-sm">+V / −V → 12 V busz</text>
-
+  <text x="360" y="280" class="lbl-sm">L/N &lt;- 230 V</text>
+  <text x="360" y="300" class="lbl-sm">+V / -V -&gt; 12 V busz</text>
   <line x1="260" y1="220" x2="318" y2="220" stroke="#c0392b" stroke-width="3" marker-end="url(#arrowRed)"/>
   <text x="289" y="210" text-anchor="middle" class="lbl-wire" fill="#c0392b">230 V</text>
+  <text x="590" y="242" class="lbl-wire" fill="#c0392b">+12 V</text>
+  <text x="590" y="298" class="lbl-wire">GND</text>
 
   <!-- Központi IP65 doboz -->
-  <rect x="580" y="110" width="1180" height="1180" rx="10" fill="#f7f9fb" stroke="#5d6d7e" stroke-width="2" stroke-dasharray="12,8"/>
-  <text x="1170" y="145" text-anchor="middle" class="lbl" font-weight="bold">S-BOX IP65 — központi vezérlődoboz</text>
-  <text x="1170" y="170" text-anchor="middle" class="lbl-sm">(táp, ESP32, MOSFET-ek, elosztás — 230 V csak ideig)</text>
+  <rect x="580" y="110" width="1180" height="1070" rx="10" fill="#f7f9fb" stroke="#5d6d7e" stroke-width="2" stroke-dasharray="12,8"/>
+  <text x="1170" y="145" text-anchor="middle" class="lbl" font-weight="bold">S-BOX IP65 - központi vezérlődoboz</text>
+  <text x="1170" y="170" text-anchor="middle" class="lbl-sm">(táp, ESP32, MOSFET-ek, elosztás - 230 V csak ideig)</text>
+
+  <!-- Vezetékek (a doboz háttér fölött, az alkatrészek alatt) -->
+  <g id="wires">
+    <line x1="560" y1="250" x2="618" y2="250" stroke="#c0392b" stroke-width="3"/>
+    <line x1="555" y1="280" x2="618" y2="280" stroke="#2c3e50" stroke-width="3"/>
+    <polyline points="780,250 808,250 808,225 828,225" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+    <polyline points="780,250 930,250 930,725 828,725" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+    <line x1="600" y1="805" x2="1210" y2="805" stroke="#2c3e50" stroke-width="4"/>
+    <polyline points="618,280 600,280 600,805" fill="none" stroke="#2c3e50" stroke-width="2"/>
+    <polyline points="820,448 912,448 912,805" fill="none" stroke="#2c3e50" stroke-width="2"/>
+    <polyline points="900,690 912,690 912,805" fill="none" stroke="#2c3e50" stroke-width="2"/>
+    <polyline points="1195,470 1195,805" fill="none" stroke="#2c3e50" stroke-width="2"/>
+    <polyline points="1195,640 1195,805" fill="none" stroke="#2c3e50" stroke-width="2"/>
+    <polyline points="900,635 952,635 952,450 978,450" fill="none" stroke="#2471a3" stroke-width="2" marker-end="url(#arrowBlu)"/>
+    <polyline points="900,660 968,660 968,612 978,612" fill="none" stroke="#2471a3" stroke-width="2" marker-end="url(#arrowBlu)"/>
+    <polyline points="920,225 920,295 1248,295" fill="none" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+    <polyline points="1195,462 1235,462 1235,330 1248,330" fill="none" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrowBlk)"/>
+    <polyline points="920,725 920,835 1248,835" fill="none" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+    <polyline points="1195,632 1235,632 1235,870 1248,870" fill="none" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrowBlk)"/>
+  </g>
 
   <!-- WAGO -->
   <rect x="620" y="200" width="160" height="100" rx="5" fill="#eaecee" stroke="#1c2833" stroke-width="1.5"/>
@@ -59,48 +80,38 @@
   <text x="700" y="258" text-anchor="middle" class="lbl-sm">12 V elosztás</text>
   <text x="700" y="280" text-anchor="middle" class="lbl-sm">(+ és GND)</text>
 
-  <line x1="560" y1="250" x2="618" y2="250" stroke="#c0392b" stroke-width="3"/>
-  <line x1="555" y1="280" x2="618" y2="280" stroke="#2c3e50" stroke-width="3"/>
-  <text x="590" y="242" class="lbl-wire" fill="#c0392b">+12 V</text>
-  <text x="590" y="298" class="lbl-wire">GND</text>
-
   <!-- Buck -->
   <rect x="620" y="340" width="200" height="110" rx="5" fill="#f5eef8" stroke="#6c3483" stroke-width="1.5"/>
   <text x="720" y="375" text-anchor="middle" class="lbl" font-weight="bold">STPDWN-5V-3A</text>
-  <text x="720" y="398" text-anchor="middle" class="lbl-sm">12 V → 5 V buck</text>
-  <text x="720" y="420" text-anchor="middle" class="lbl-sm">VIN+ / VIN− ← 12 V busz</text>
-  <text x="720" y="442" text-anchor="middle" class="lbl-sm">OUT 5 V → ESP32</text>
+  <text x="720" y="398" text-anchor="middle" class="lbl-sm">12 V -&gt; 5 V buck</text>
+  <text x="720" y="420" text-anchor="middle" class="lbl-sm">VIN+ / VIN- &lt;- 12 V busz</text>
+  <text x="720" y="442" text-anchor="middle" class="lbl-sm">OUT 5 V -&gt; ESP32</text>
 
   <!-- ESP32 -->
   <rect x="620" y="490" width="280" height="200" rx="6" fill="#eaf2f8" stroke="#1a5276" stroke-width="2"/>
   <text x="760" y="525" text-anchor="middle" class="lbl" font-weight="bold">NodeMCU ESP-32S</text>
-  <text x="760" y="552" text-anchor="middle" class="lbl-sm">WLED · Wi‑Fi · NTP</text>
+  <text x="760" y="552" text-anchor="middle" class="lbl-sm">WLED | Wi-Fi | NTP</text>
   <text x="760" y="580" text-anchor="middle" class="lbl-sm">30 perc sunrise / sunset</text>
-  <text x="640" y="610" class="lbl-sm">5 V / VIN ← buck</text>
-  <text x="640" y="635" class="lbl-sm">GPIO16 (PWM) → MOSFET #1</text>
-  <text x="640" y="660" class="lbl-sm">GPIO17 (PWM) → MOSFET #2</text>
+  <text x="640" y="610" class="lbl-sm">5 V / VIN &lt;- buck</text>
+  <text x="640" y="635" class="lbl-sm">GPIO16 (PWM) -&gt; MOSFET #1</text>
+  <text x="640" y="660" class="lbl-sm">GPIO17 (PWM) -&gt; MOSFET #2</text>
   <text x="640" y="685" class="lbl-sm" fill="#7f8c8d">GPIO 0/2/12/15: nem használt</text>
 
   <!-- MOSFET 1 -->
   <rect x="980" y="340" width="200" height="130" rx="5" fill="#e8f6f3" stroke="#1a6a8a" stroke-width="1.5"/>
   <text x="1080" y="375" text-anchor="middle" class="lbl" font-weight="bold">MTD15-400 #1</text>
   <text x="1080" y="398" text-anchor="middle" class="lbl-sm">MOSFET modul</text>
-  <text x="1080" y="420" text-anchor="middle" class="lbl-sm">VIN+ / VIN− ← 12 V</text>
-  <text x="1080" y="442" text-anchor="middle" class="lbl-sm">TRIG/PWM ← GPIO16</text>
-  <text x="1080" y="462" text-anchor="middle" class="lbl-sm">OUT− → szalag (−)</text>
+  <text x="1080" y="420" text-anchor="middle" class="lbl-sm">VIN+ / VIN- &lt;- 12 V</text>
+  <text x="1080" y="442" text-anchor="middle" class="lbl-sm">TRIG/PWM &lt;- GPIO16</text>
+  <text x="1080" y="462" text-anchor="middle" class="lbl-sm">OUT- -&gt; szalag (-)</text>
 
   <!-- MOSFET 2 -->
   <rect x="980" y="510" width="200" height="130" rx="5" fill="#e8f6f3" stroke="#1a6a8a" stroke-width="1.5"/>
   <text x="1080" y="545" text-anchor="middle" class="lbl" font-weight="bold">MTD15-400 #2</text>
   <text x="1080" y="568" text-anchor="middle" class="lbl-sm">MOSFET modul</text>
-  <text x="1080" y="590" text-anchor="middle" class="lbl-sm">VIN+ / VIN− ← 12 V</text>
-  <text x="1080" y="612" text-anchor="middle" class="lbl-sm">TRIG/PWM ← GPIO17</text>
-  <text x="1080" y="632" text-anchor="middle" class="lbl-sm">OUT− → szalag (−)</text>
-
-  <!-- Jelek ESP -> MOSFET -->
-  <line x1="900" y1="630" x2="978" y2="420" stroke="#2471a3" stroke-width="2" marker-end="url(#arrowBlu)"/>
-  <line x1="900" y1="650" x2="978" y2="590" stroke="#2471a3" stroke-width="2" marker-end="url(#arrowBlu)"/>
-  <text x="920" y="520" class="lbl-wire" fill="#2471a3">jelvezeték</text>
+  <text x="1080" y="590" text-anchor="middle" class="lbl-sm">VIN+ / VIN- &lt;- 12 V</text>
+  <text x="1080" y="612" text-anchor="middle" class="lbl-sm">TRIG/PWM &lt;- GPIO17</text>
+  <text x="1080" y="632" text-anchor="middle" class="lbl-sm">OUT- -&gt; szalag (-)</text>
 
   <!-- Fuse 1 -->
   <rect x="830" y="200" width="90" height="50" rx="4" fill="#fcf3cf" stroke="#b7950b" stroke-width="1.5"/>
@@ -110,62 +121,46 @@
   <rect x="830" y="700" width="90" height="50" rx="4" fill="#fcf3cf" stroke="#b7950b" stroke-width="1.5"/>
   <text x="875" y="730" text-anchor="middle" class="lbl-sm" font-weight="bold">3 A</text>
 
-  <!-- WAGO to fuses -->
-  <line x1="780" y1="250" x2="828" y2="225" stroke="#c0392b" stroke-width="2.5"/>
-  <line x1="780" y1="250" x2="828" y2="725" stroke="#c0392b" stroke-width="2.5"/>
-
-  <!-- Közös GND busz a dobozban -->
-  <line x1="620" y1="780" x2="1200" y2="780" stroke="#2c3e50" stroke-width="4"/>
-  <text x="900" y="805" text-anchor="middle" class="lbl-sm" font-weight="bold">KÖZÖS GND (PSU −, buck, ESP32, mindkét MOSFET)</text>
-  <line x1="700" y1="300" x2="700" y2="780" stroke="#2c3e50" stroke-width="2"/>
-  <line x1="1080" y1="470" x2="1080" y2="780" stroke="#2c3e50" stroke-width="2"/>
-  <line x1="760" y1="690" x2="760" y2="780" stroke="#2c3e50" stroke-width="2"/>
+  <text x="920" y="835" text-anchor="middle" class="lbl-sm" font-weight="bold">KÖZÖS GND (PSU -, buck, ESP32, mindkét MOSFET)</text>
+  <text x="1005" y="478" class="lbl-wire" fill="#2471a3">jelvezeték</text>
 
   <!-- Óla 1 -->
   <rect x="1250" y="180" width="460" height="220" rx="8" fill="#fef5e7" stroke="#e67e22" stroke-width="2"/>
   <text x="1480" y="215" text-anchor="middle" class="lbl" font-weight="bold">Óla 1 (tyúkól A)</text>
-  <text x="1480" y="245" text-anchor="middle" class="lbl-sm">3528 LED szalag IP65 · meleg fehér</text>
-  <text x="1480" y="270" text-anchor="middle" class="lbl-sm">5 m · 4,8 W/m → 24 W (~2 A)</text>
-  <text x="1270" y="305" class="lbl-sm">(+) ← 12 V a 3 A biztosíték után</text>
-  <text x="1270" y="330" class="lbl-sm">(−) → MTD15-400 #1 OUT−</text>
-  <text x="1270" y="365" class="lbl-sm">Kábel: 1,5 mm² · ~4 m</text>
+  <text x="1480" y="245" text-anchor="middle" class="lbl-sm">3528 LED szalag IP65 | meleg fehér</text>
+  <text x="1480" y="270" text-anchor="middle" class="lbl-sm">5 m | 4,8 W/m -&gt; 24 W (~2 A)</text>
+  <text x="1270" y="305" class="lbl-sm">(+) &lt;- 12 V a 3 A biztosíték után</text>
+  <text x="1270" y="330" class="lbl-sm">(-) -&gt; MTD15-400 #1 OUT-</text>
+  <text x="1270" y="365" class="lbl-sm">Kábel: 1,5 mm2 | ~4 m</text>
 
   <!-- Óla 2 -->
   <rect x="1250" y="720" width="460" height="220" rx="8" fill="#fef5e7" stroke="#e67e22" stroke-width="2"/>
   <text x="1480" y="755" text-anchor="middle" class="lbl" font-weight="bold">Óla 2 (tyúkól B)</text>
-  <text x="1480" y="785" text-anchor="middle" class="lbl-sm">3528 LED szalag IP65 · meleg fehér</text>
-  <text x="1480" y="810" text-anchor="middle" class="lbl-sm">5 m · 4,8 W/m → 24 W (~2 A)</text>
-  <text x="1270" y="845" class="lbl-sm">(+) ← 12 V a 3 A biztosíték után</text>
-  <text x="1270" y="870" class="lbl-sm">(−) → MTD15-400 #2 OUT−</text>
-  <text x="1270" y="905" class="lbl-sm">Kábel: 1,5 mm² · ~4 m</text>
-
-  <!-- Kábelek óla 1 -->
-  <line x1="920" y1="225" x2="1248" y2="295" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrowRed)"/>
-  <line x1="1180" y1="400" x2="1248" y2="330" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrowBlk)"/>
-
-  <!-- Kábelek óla 2 -->
-  <line x1="920" y1="725" x2="1248" y2="835" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrowRed)"/>
-  <line x1="1180" y1="575" x2="1248" y2="870" stroke="#2c3e50" stroke-width="2.5" marker-end="url(#arrowBlk)"/>
+  <text x="1480" y="785" text-anchor="middle" class="lbl-sm">3528 LED szalag IP65 | meleg fehér</text>
+  <text x="1480" y="810" text-anchor="middle" class="lbl-sm">5 m | 4,8 W/m -&gt; 24 W (~2 A)</text>
+  <text x="1270" y="845" class="lbl-sm">(+) &lt;- 12 V a 3 A biztosíték után</text>
+  <text x="1270" y="870" class="lbl-sm">(-) -&gt; MTD15-400 #2 OUT-</text>
+  <text x="1270" y="905" class="lbl-sm">Kábel: 1,5 mm2 | ~4 m</text>
 
   <!-- Megjegyzések -->
-  <rect x="620" y="950" width="540" height="310" rx="8" fill="#f4f6f7" stroke="#5d6d7e" stroke-width="1.5"/>
-  <text x="640" y="985" class="lbl" font-weight="bold">Megjegyzések</text>
-  <text x="640" y="1015" class="lbl-sm">• LED összesen: 2 × 24 W = 48 W → PSU 60 W ≈ 80% terhelés</text>
-  <text x="640" y="1040" class="lbl-sm">• Biztosíték: 3 A / óla (mini ATO + foglalat)</text>
-  <text x="640" y="1065" class="lbl-sm">• Alacsony oldali kapcsolás: MOSFET a szalag (−) ágában</text>
-  <text x="640" y="1090" class="lbl-sm">• ESP32 csak jeladó — nem viszi a nagy áramot</text>
-  <text x="640" y="1115" class="lbl-sm">• Beszerzés (HESTORE): ESP-32S, 2× MTD15-400, STPDWN-5V-3A</text>
-  <text x="640" y="1140" class="lbl-sm">• Wi‑Fi: Cudy 4G + RE315; távoli: WireGuard VPN → WLED</text>
-  <text x="640" y="1165" class="lbl-sm">• Forrás: docs/tyukol-vilagitas-wled-2ol-telepitesi-terv.md §3</text>
-  <text x="640" y="1190" class="lbl-sm">• Rajz: SVG → PNG, 2026-12-13</text>
+  <rect x="620" y="910" width="540" height="280" rx="8" fill="#f4f6f7" stroke="#5d6d7e" stroke-width="1.5"/>
+  <text x="640" y="945" class="lbl" font-weight="bold">Megjegyzések</text>
+  <text x="640" y="975" class="lbl-sm">- LED összesen: 2 x 24 W = 48 W -&gt; PSU 60 W ~ 80% terhelés</text>
+  <text x="640" y="1000" class="lbl-sm">- Biztosíték: 3 A / óla (mini ATO + foglalat)</text>
+  <text x="640" y="1025" class="lbl-sm">- Alacsony oldali kapcsolás: MOSFET a szalag (-) ágában</text>
+  <text x="640" y="1050" class="lbl-sm">- ESP32 csak jeladó - nem viszi a nagy áramot</text>
+  <text x="640" y="1075" class="lbl-sm">- Beszerzés (HESTORE): ESP-32S, 2x MTD15-400, STPDWN-5V-3A</text>
+  <text x="640" y="1100" class="lbl-sm">- Wi-Fi: Cudy 4G + RE315; távoli: WireGuard VPN -&gt; WLED</text>
+  <text x="640" y="1125" class="lbl-sm">- Forrás: docs/tyukol-vilagitas-wled-2ol-telepitesi-terv.md 3. fejezet</text>
+  <text x="640" y="1150" class="lbl-sm">- Rajz: SVG -&gt; PNG, 2026-12-13</text>
 
-  <!-- Wi-Fi ikon szöveg -->
-  <rect x="1220" y="980" width="480" height="180" rx="8" fill="#eaf2f8" stroke="#1a5276" stroke-width="1.5"/>
-  <text x="1460" y="1015" text-anchor="middle" class="lbl" font-weight="bold">WLED üzem</text>
-  <text x="1240" y="1045" class="lbl-sm">• 14 h fény + 10 h sötét (időzítés / preset)</text>
-  <text x="1240" y="1070" class="lbl-sm">• Esti 30 perc fade (Nightlight)</text>
-  <text x="1240" y="1095" class="lbl-sm">• Mindkét óla szinkron (GPIO16 + GPIO17 PWM White)</text>
-  <text x="1240" y="1120" class="lbl-sm">• Internet a napi üzemhez nem szükséges (NTP / távoli opció)</text>
+  <!-- WLED üzem -->
+  <rect x="1220" y="940" width="480" height="180" rx="8" fill="#eaf2f8" stroke="#1a5276" stroke-width="1.5"/>
+  <text x="1460" y="975" text-anchor="middle" class="lbl" font-weight="bold">WLED üzem</text>
+  <text x="1240" y="1005" class="lbl-sm">- 14 h fény + 10 h sötét (időzítés / preset)</text>
+  <text x="1240" y="1030" class="lbl-sm">- Esti 30 perc fade (Nightlight)</text>
+  <text x="1240" y="1055" class="lbl-sm">- Mindkét óla szinkron (GPIO16 + GPIO17 PWM White)</text>
+  <text x="1240" y="1080" class="lbl-sm">- Internet a napi üzemhez nem szükséges (NTP / távoli opció)</text>
 
   <!-- Jelmagyarázat -->
   <rect x="40" y="380" width="200" height="160" rx="6" fill="#ffffff" stroke="#bdc3c7" stroke-width="1"/>
