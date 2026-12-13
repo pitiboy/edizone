@@ -38,11 +38,17 @@
 - Az **ESP32** csak **vékony jelvezetékkel** mondja meg a MOSFET-nek, mennyire legyen nyitva: **GPIO16 → MOSFET1**, **GPIO17 → MOSFET2** (**PWM** = fényerő).
 - **Táp +12 V** → **biztosíték** (ólánként külön) → **szalag +** (közvetlenül, a nagy áram útja).
 - **Szalag −** → **MOSFET modul kimenet** (− / drain) → **MOSFET GND** (source) → **táp GND**.
-- **Táp 12 V** → **CN3903** (12→5 V buck) → **ESP32 5 V / VIN**; **GND közös** mindenhol (táp, buck, ESP32, mindkét MOSFET).
+- **Táp 12 V** → **STPDWN-5V-3A** (12→5 V buck) → **ESP32 5 V / VIN**; **GND közös** mindenhol (táp, buck, ESP32, mindkét MOSFET).
 - **Ólánként** külön **MOSFET** és **biztosíték**, de **egy** táp és **egy** ESP32 szolgálja mindkettőt.
 - A **táp, ESP32, 2× MOSFET** és az **átalakító** egy **IP65 dobozban** van **középen** (a két óla között / védett helyen). Onnan **ólánként csak kéteres (+ / −) kábel** megy ki (**3–10 m**, nálatok ~**4 m**); **230 V csak a dobozig**.
 
 **Megjegyzés (WLED):** a **Nightlight** **1–255 perc** között **bármilyen hosszú** halványítást tud — a tervben választott **30 perc** csak egy gyakorlati érték. Az **analóg 12 V szalag** **PWM-mel** teljesen **dimmelhető** (0–100%).
+
+![Bekötési rajz](schematics/tyukol-vilagitas-bekotes.png)
+
+[Vektoros bekötési rajz (SVG)](schematics/tyukol-vilagitas-bekotes.svg)
+
+> **Aktuális hardver (beszerzés után):** ólánként **5 m** 3528 szalag (**24 W**, **~2 A**), **3 A** biztosíték / óla, **1,5 mm²** kábel (~4 m). A központi dobozban **HESTORE** alkatrészek: **NodeMCU ESP-32S**, **2× MTD15-400** MOSFET modul, **STPDWN-5V-3A** buck (a §4 BOM-ban szereplő Modulshop **CN3903** helyett).
 
 ### 3.2 Rendszerábra (ASCII — két óla, alacsony oldali kapcsolás)
 
@@ -57,7 +63,7 @@
   PSU +12 V → [ biztosíték B ] ──(+ kábel)──► szalag (+)
   szalag (−) ◄──(− kábel)── [ MOSFET2 kimenet ] → MOSFET2 GND → PSU GND
 
-PSU +12 V → [ CN3903 buck 12→5 V ] → ESP32 5 V
+PSU +12 V → [ STPDWN-5V-3A buck 12→5 V ] → ESP32 5 V
 Közös GND: PSU ↔ buck ↔ ESP32 ↔ MOSFET1 ↔ MOSFET2
 
 [ ESP32 ] ── GPIO16 (PWM jel) ──► MOSFET1
@@ -84,12 +90,12 @@ flowchart LR
 
 | Paraméter | Javasolt érték | Indoklás |
 |-----------|----------------|----------|
-| Szalag hossz | **~3 m** mennyezet/perem (6,25 m²) | 30–40 madárnál több **árnyék** → hosszabb, egyenletesebb fény |
-| LED teljesítmény / óla | **~14,4 W** (**4,8 W/m** × **3 m**, Anro 3528-60 IP65) | Erősebb, mint a korábbi Avide **~7,2 W/óla** — **30–40 tyúknál** jobb árnyékmentesítés; lux → **mérés** üres ólában |
-| WLED max % | **~70–90%** nappal (fényerő limit); sarkok sötétek → **luxmérés** | 9,6 W/m szalag **7120** ezzel a PSU-val **2×3 m-re túl nagy terhelés** — maradj **7154**-nél |
-| Beszerzés | **6 m** méteráras **2700–3200 K**, **IP65**, **3528-60** (Anro) → **2×3 m** + maradék | Nem 5 m tekercs — **méterre rendelés** |
+| Szalag hossz | **~5 m** mennyezet/perem (6,25 m²) | 30–40 madárnál több **árnyék** → hosszabb, egyenletesebb fény |
+| LED teljesítmény / óla | **~24 W** (**4,8 W/m** × **5 m**, Anro 3528-60 IP65) | Erősebb, mint a korábbi Avide **~7,2 W/óla** — **30–40 tyúknál** jobb árnyékmentesítés; lux → **mérés** üres ólában |
+| WLED max % | **~70–90%** nappal (fényerő limit); sarkok sötétek → **luxmérés** | 9,6 W/m szalag **7120** ezzel a PSU-val **2×5 m-re túl nagy terhelés** — maradj **7154**-nél |
+| Beszerzés | **10 m** méteráras **2700–3200 K**, **IP65**, **3528-60** (Anro) → **2×5 m** + maradék | Méterre rendelés (vagy megfelelő hosszú tekercs) |
 
-**Terhelés összesen:** 2× ~14,4 W ≈ **29 W** LED + buck/ESP ≈ **1–2 W** → **Mean Well 60 W** ~50%-on — rendben.
+**Terhelés összesen:** 2× ~24 W ≈ **48 W** LED + buck/ESP ≈ **1–2 W** → **Mean Well 60 W** ~**80%**-on — rendben (lásd a bekötési rajzot).
 
 ---
 
@@ -110,17 +116,17 @@ Az **Anro Díszlec** ([anrodiszlec.hu](https://www.anrodiszlec.hu/)) **LED / vil
 | # | Db | Termék | Bruttó | Link |
 |---|-----|--------|--------|------|
 | A1 | 1 | **Mean Well LPV-60-12**, 12 V / 5 A / 60 W, **IP67** (tyúkódnál javasolt) | **5 890 Ft** | https://www.anrodiszlec.hu/product_info.php/products_id/25163 |
-| A2 | 6 m | **ANRO LED szalag** kültéri **3528-60**, **4,8 W/m**, 12 V, **meleg fehér** (~2700–3200 K), **IP65**, PureSilicone (CRI>90) — **2×3 m/óla** | **6× 1 990 = 11 940 Ft** | https://www.anrodiszlec.hu/product_info.php/products_id/7154 |
-| A2b | *nem aj.* | **3528-120**, **9,6 W/m** (7120) — **2×3 m ≈ 58 W** LED, PSU-hoz szoros | **6× 2 590** | https://www.anrodiszlec.hu/product_info.php/products_id/7120 |
+| A2 | 10 m | **ANRO LED szalag** kültéri **3528-60**, **4,8 W/m**, 12 V, **meleg fehér** (~2700–3200 K), **IP65**, PureSilicone (CRI>90) — **2×5 m/óla** | **10× 1 990 = 19 900 Ft** | https://www.anrodiszlec.hu/product_info.php/products_id/7154 |
+| A2b | *nem aj.* | **3528-120**, **9,6 W/m** (7120) — **2×5 m ≈ 96 W** LED, PSU-hoz szoros | **10× 2 590** | https://www.anrodiszlec.hu/product_info.php/products_id/7120 |
 | A3 | 1 | **S-BOX** kötődoboz **195×145×75 mm**, **IP65**, fekete, csavaros fedél | **3 080 Ft** | https://www.anrodiszlec.hu/product_info.php/products_id/41961 |
 | A4 | 6 | **Wago 221** csatos összekötő, **3×4 mm²** | **6× 180 = 1 080 Ft** | https://www.anrodiszlec.hu/product_info.php/products_id/11220 |
 | A5 | 10 m | **Mentavill** vezeték LED szalaghoz, piros/fekete **2×0,75 mm²** | **10× 210 = 2 100 Ft** | https://www.anrodiszlec.hu/product_info.php/products_id/30480 |
 
 | | Ft |
 |--|-----|
-| **Részösszeg Anro** | **24 090** |
+| **Részösszeg Anro** | **32 050** |
 | Szállítás (házhoz, [tájékoztató](https://www.anrodiszlec.hu/article_info.php/articles_id/51): **1 990 Ft-tól**) | **1 990** |
-| **Anro összesen** | **26 080** |
+| **Anro összesen** | **34 040** |
 
 *Szalag:* méterre rendelés; vágás után **forrasztás** vagy **WAGO** a szalag vezetékén (Anrón nincs olcsó **8 mm DC apa** — opció: [240volt csatlakozó](#46-korábbi-terv-modulshop--240volt-összehasonlításhoz) külön rendelés **nem** kell, ha forrasztasz).
 
@@ -146,7 +152,7 @@ Az **Anro Díszlec** ([anrodiszlec.hu](https://www.anrodiszlec.hu/)) **LED / vil
 
 | # | Db | Termék | Becslés | Megjegyzés |
 |---|-----|--------|---------|------------|
-| H1 | 2 | **2 A** mini biztosíték + **ATO/mini foglalat** (12 V ág / óla) | **~800–1 500 Ft** | autóbolt, inShop, barkács |
+| H1 | 2 | **3 A** mini biztosíték + **ATO/mini foglalat** (12 V ág / óla) | **~800–1 500 Ft** | autóbolt, inShop, barkács |
 | H2 | ~8 m | **1,5 mm²** flex (PSU → ólák, **4 m** áganként) | **~2 000–3 500 Ft** | a **2×0,75 mm²** (A5) főleg szalag oldali; nagyobb áramhoz **1,5 mm²** ajánlott |
 | H3 | 0 | WLED firmware | **0 Ft** | https://install.wled.me/ |
 
@@ -154,12 +160,12 @@ Az **Anro Díszlec** ([anrodiszlec.hu](https://www.anrodiszlec.hu/)) **LED / vil
 
 | Forrás | Ft |
 |--------|-----|
-| **anrodiszlec.hu** | **26 080** |
+| **anrodiszlec.hu** | **34 040** |
 | **Modulshop.hu** | **5 750** |
 | Helyi (biztosíték + 1,5 mm², közép) | **~3 000** |
-| **Összesen (becslés)** | **~34 830 Ft** |
+| **Összesen (becslés)** | **~42 790 Ft** |
 
-**Terhelés:** 2× ~14,4 W LED + ~2 W vezérlés ≈ **31 W** → **60 W Mean Well** ~52%-on — rendben.
+**Terhelés:** 2× ~24 W LED + ~2 W vezérlés ≈ **50 W** → **60 W Mean Well** ~83%-on — rendben (~80% cél, lásd bekötési rajz).
 
 ### 4.6 Korábbi terv (Modulshop + 240volt) — összehasonlításhoz
 
@@ -174,11 +180,11 @@ Ugyanazon nap korábbi, **Modulshop-centrikus** lista (olcsóbb PSU Modulshopban
 
 | | Anro + Modulshop + helyi | Modulshop + 240volt + barkács |
 |--|---------------------------|------------------------------|
-| **Végösszeg** | **~34 830 Ft** | **~40 200 Ft** |
-| **Különbség** | **~5 370 Ft** olcsóbb | |
+| **Végösszeg** | **~42 790 Ft** | **~40 200 Ft** |
+| **Különbség** | **~2 590 Ft** drágább (hosszabb szalag) | |
 | **Webshopok** | **2** (+ helyi) | **2** (+ helyi) |
 | **PSU** | Mean Well **IP67** (Anro) | Modulshop 60 W (nem IP67) |
-| **Szalag / óla** | **~14,4 W**, méteráras Anro | **~7,2 W**, Avide tekercs |
+| **Szalag / óla** | **~24 W**, méteráras Anro | **~7,2 W**, Avide tekercs |
 | **Doboz / WAGO / szalag-kábel** | Anrón | Barkácsboltból becsült |
 | **Szállítás összesen** | **~3 240 Ft** | **~4 240 Ft** |
 
@@ -221,7 +227,7 @@ WLED: **Time & Macros** → heti ismétlés; szezonváltáskor **2 preset** (Té
 
 1. Flash: https://install.wled.me/ → **ESP32**.
 2. **Config → LED Preferences:**  
-   - Output 1: **PWM White**, GPIO **16**, max current ~**1 200 mA** (≈14 W @ 12 V)  
+   - Output 1: **PWM White**, GPIO **16**, max current ~**2 000 mA** (≈24 W @ 12 V)  
    - Output 2: **PWM White**, GPIO **17**, ugyanaz  
    - Mindkét szalag **szinkron**: ugyanaz a preset / **Sync** / egy segment mindkettőre (WLED verziótól függ — cél: **azonos fényerő**).
 3. **Time & Macros:** NTP be, időzóna **Europe/Budapest**; makrók: Tél/Nyár (5. fejezet).
@@ -311,7 +317,7 @@ Csak ha **nincs** VPN a routeren:
 
 | # | Kérdés | Döntés / állapot |
 |---|--------|------------------|
-| 1 | Ólánként hány tyúk? | **30–40 db** → **~3 m**, **~14,4 W/óla** szalag (Anro 4,8 W/m; 4. fejezet) |
+| 1 | Ólánként hány tyúk? | **30–40 db** → **~5 m**, **~24 W/óla** szalag (Anro 4,8 W/m; 4. fejezet) |
 | 2 | RE315 jel télen | **Függő T1** (8.1) — **nem blokkolja** a tervet |
 | 3 | Kívülről WLED? | **Igen** — **DDNS + WireGuard** (7. fejezet); Cudy **4G**, dinamikus IP OK |
 
